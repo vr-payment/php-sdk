@@ -27,7 +27,7 @@ use \ArrayAccess;
 use \VRPayment\Sdk\ObjectSerializer;
 
 /**
- * PaymentTerminalUpdate model
+ * TransactionAmounts model
  *
  * @category Class
  * @package     VRPayment\Sdk
@@ -35,10 +35,10 @@ use \VRPayment\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
-class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
+class TransactionAmounts implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -47,7 +47,7 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PaymentTerminal.Update';
+    protected static $openAPIModelName = 'TransactionAmounts';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,8 +55,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'name' => 'string',
-        'version' => 'int'
+        'completed_amount' => 'float',
+        'authorization_amount' => 'float',
+        'currency' => 'string',
+        'refunded_amount' => 'float'
     ];
 
     /**
@@ -67,8 +69,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'name' => null,
-        'version' => 'int32'
+        'completed_amount' => null,
+        'authorization_amount' => null,
+        'currency' => null,
+        'refunded_amount' => null
     ];
 
     /**
@@ -77,8 +81,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'name' => false,
-        'version' => false
+        'completed_amount' => false,
+        'authorization_amount' => false,
+        'currency' => false,
+        'refunded_amount' => false
     ];
 
     /**
@@ -167,8 +173,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
-        'name' => 'name',
-        'version' => 'version'
+        'completed_amount' => 'completedAmount',
+        'authorization_amount' => 'authorizationAmount',
+        'currency' => 'currency',
+        'refunded_amount' => 'refundedAmount'
     ];
 
     /**
@@ -177,8 +185,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
-        'name' => 'setName',
-        'version' => 'setVersion'
+        'completed_amount' => 'setCompletedAmount',
+        'authorization_amount' => 'setAuthorizationAmount',
+        'currency' => 'setCurrency',
+        'refunded_amount' => 'setRefundedAmount'
     ];
 
     /**
@@ -187,8 +197,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
-        'name' => 'getName',
-        'version' => 'getVersion'
+        'completed_amount' => 'getCompletedAmount',
+        'authorization_amount' => 'getAuthorizationAmount',
+        'currency' => 'getCurrency',
+        'refunded_amount' => 'getRefundedAmount'
     ];
 
     /**
@@ -248,8 +260,10 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('version', $data ?? [], null);
+        $this->setIfExists('completed_amount', $data ?? [], null);
+        $this->setIfExists('authorization_amount', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('refunded_amount', $data ?? [], null);
     }
 
     /**
@@ -279,13 +293,6 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) > 100)) {
-            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 100.";
-        }
-
-        if ($this->container['version'] === null) {
-            $invalidProperties[] = "'version' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -302,59 +309,109 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
 
 
     /**
-     * Gets name
+     * Gets completed_amount
      *
-     * @return string|null
+     * @return float|null
      */
-    public function getName()
+    public function getCompletedAmount()
     {
-        return $this->container['name'];
+        return $this->container['completed_amount'];
     }
 
     /**
-     * Sets name
+     * Sets completed_amount
      *
-     * @param string|null $name The name used to identify the payment terminal.
+     * @param float|null $completed_amount completed_amount
      *
      * @return self
      */
-    public function setName($name)
+    public function setCompletedAmount($completed_amount)
     {
-        if (is_null($name)) {
-            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        if (is_null($completed_amount)) {
+            throw new \InvalidArgumentException('non-nullable completed_amount cannot be null');
         }
-        if ((mb_strlen($name) > 100)) {
-            throw new \InvalidArgumentException('invalid length for $name when calling PaymentTerminalUpdate., must be smaller than or equal to 100.');
-        }
-
-        $this->container['name'] = $name;
+        $this->container['completed_amount'] = $completed_amount;
 
         return $this;
     }
 
     /**
-     * Gets version
+     * Gets authorization_amount
      *
-     * @return int
+     * @return float|null
      */
-    public function getVersion()
+    public function getAuthorizationAmount()
     {
-        return $this->container['version'];
+        return $this->container['authorization_amount'];
     }
 
     /**
-     * Sets version
+     * Sets authorization_amount
      *
-     * @param int $version The version number indicates the version of the entity. The version is incremented whenever the entity is changed.
+     * @param float|null $authorization_amount authorization_amount
      *
      * @return self
      */
-    public function setVersion($version)
+    public function setAuthorizationAmount($authorization_amount)
     {
-        if (is_null($version)) {
-            throw new \InvalidArgumentException('non-nullable version cannot be null');
+        if (is_null($authorization_amount)) {
+            throw new \InvalidArgumentException('non-nullable authorization_amount cannot be null');
         }
-        $this->container['version'] = $version;
+        $this->container['authorization_amount'] = $authorization_amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        if (is_null($currency)) {
+            throw new \InvalidArgumentException('non-nullable currency cannot be null');
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets refunded_amount
+     *
+     * @return float|null
+     */
+    public function getRefundedAmount()
+    {
+        return $this->container['refunded_amount'];
+    }
+
+    /**
+     * Sets refunded_amount
+     *
+     * @param float|null $refunded_amount refunded_amount
+     *
+     * @return self
+     */
+    public function setRefundedAmount($refunded_amount)
+    {
+        if (is_null($refunded_amount)) {
+            throw new \InvalidArgumentException('non-nullable refunded_amount cannot be null');
+        }
+        $this->container['refunded_amount'] = $refunded_amount;
 
         return $this;
     }

@@ -2086,6 +2086,11 @@ Web Api client: [*link*](https://gateway.vr-payment.de//api/client)<br>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /subscriptions/{id}/upgrade-product
   &nbsp;&nbsp;&nbsp;&nbsp;Upgrade a subscription&#39;s product
   <br><br>
+- <strong>TerminalConfigurationsService</strong><br>
+  &nbsp;&nbsp;* <code>postPaymentPointOfSaleConfigurations</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /payment/point-of-sale/configurations
+  &nbsp;&nbsp;&nbsp;&nbsp;Create a terminal configuration
+  <br><br>
 - <strong>TerminalLocationsService</strong><br>
   &nbsp;&nbsp;* <code>getPaymentPointOfSaleLocations</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /payment/point-of-sale/locations
@@ -2995,6 +3000,8 @@ Additional Api models documentation: [*link*](https://gateway.vr-payment.de/en-u
 * <strong>PaymentTerminalAddress</strong>
 * <strong>PaymentTerminalAddressCreate</strong>
 * <strong>PaymentTerminalConfiguration</strong>
+* <strong>PaymentTerminalConfigurationCrudModel</strong>
+* <strong>PaymentTerminalConfigurationCrudModelCreate</strong>
 * <strong>PaymentTerminalConfigurationState</strong>
 * <strong>PaymentTerminalConfigurationVersion</strong>
 * <strong>PaymentTerminalConfigurationVersionState</strong>
@@ -3013,7 +3020,7 @@ Additional Api models documentation: [*link*](https://gateway.vr-payment.de/en-u
 * <strong>PaymentTerminalTransactionSummary</strong>
 * <strong>PaymentTerminalTransactionSummaryReference</strong>
 * <strong>PaymentTerminalType</strong>
-* <strong>PaymentTerminalUpdate</strong>
+* <strong>PaymentTerminalUpdateRequest</strong>
 * <strong>Permission</strong>
 * <strong>PermissionListResponse</strong>
 * <strong>PermissionSearchResponse</strong>
@@ -3160,6 +3167,7 @@ Additional Api models documentation: [*link*](https://gateway.vr-payment.de/en-u
 * <strong>SubscriptionMetricUpdate</strong>
 * <strong>SubscriptionMetricUsageReport</strong>
 * <strong>SubscriptionMetricUsageReportCreate</strong>
+* <strong>SubscriptionPartialUpdateRequest</strong>
 * <strong>SubscriptionPending</strong>
 * <strong>SubscriptionPeriodBill</strong>
 * <strong>SubscriptionPeriodBillListResponse</strong>
@@ -3224,6 +3232,7 @@ Additional Api models documentation: [*link*](https://gateway.vr-payment.de/en-u
 * <strong>TokenizedCardDataCreate</strong>
 * <strong>TokenizedCardRequest</strong>
 * <strong>Transaction</strong>
+* <strong>TransactionAmounts</strong>
 * <strong>TransactionClientPlatformInformation</strong>
 * <strong>TransactionComment</strong>
 * <strong>TransactionCommentActive</strong>
